@@ -18,4 +18,4 @@ application = get_wsgi_application()
 """
 Django settings for config project.
 """
-#######
+#####################

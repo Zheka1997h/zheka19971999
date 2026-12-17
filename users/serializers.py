@@ -1,5 +1,8 @@
 from rest_framework import serializers
-from .models import CustomUser, Payment
+from django.contrib.auth import get_user_model
+from .models import Payment
+
+CustomUser = get_user_model()
 
 
 class PaymentSerializer(serializers.ModelSerializer):
@@ -13,13 +16,14 @@ class PaymentSerializer(serializers.ModelSerializer):
 
 
 class CustomUserSerializer(serializers.ModelSerializer):
+    """Полный профиль (для себя / админа)."""
     payment_history = serializers.SerializerMethodField()
 
     class Meta:
         model = CustomUser
         fields = ('id', 'email', 'first_name', 'last_name', 'phone', 'city', 'avatar', 'password', 'payment_history')
         extra_kwargs = {
-            'password': {'write_only': True}
+            'password': {'write_only': True},
         }
 
     def create(self, validated_data):
@@ -36,6 +40,12 @@ class CustomUserSerializer(serializers.ModelSerializer):
         return instance
 
     def get_payment_history(self, obj):
-        """Возвращает все платежи пользователя с вложенными данными"""
         payments = obj.payments.all()
         return PaymentSerializer(payments, many=True).data
+
+
+class PublicUserSerializer(serializers.ModelSerializer):
+    """Бонус: чужой профиль — без password, last_name, payment_history."""
+    class Meta:
+        model = CustomUser
+        fields = ('id', 'email', 'first_name', 'phone', 'city', 'avatar')

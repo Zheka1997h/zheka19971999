@@ -42,7 +42,7 @@
       "user": 1,
       "course": 2,
       "lesson": null,
-      "amount": "2500.00",
+      "amount": "25000.00",
       "payment_method": "transfer",
       "payment_date": "2026-12-15T16:45:00Z"
     }
