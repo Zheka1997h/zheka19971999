@@ -126,3 +126,8 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.AllowAny',
     ]
 }
+
+
+"""
+Django settings for config project.
+"""
