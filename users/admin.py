@@ -9,3 +9,4 @@ class CustomUserAdmin(admin.ModelAdmin):
     search_fields = ('email', 'first_name', 'last_name', 'phone')
     ordering = ('email',)
     ######
+####

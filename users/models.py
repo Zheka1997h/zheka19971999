@@ -99,3 +99,8 @@ class Payment(models.Model):
 
     def __str__(self):
         return f"Платеж {self.amount} от {self.user.email} ({self.payment_date:%d.%m.%Y})"
+
+
+
+
+####

@@ -14,6 +14,14 @@
       "name": "Moderators4",
       "permissions": []
     }
+  },
+  {
+    "model": "auth.group",
+    "pk": 3,
+    "fields": {
+      "name": "Moderators4",
+      "permissions": []
+    }
   }
 ]
 

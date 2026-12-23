@@ -50,3 +50,4 @@ class PublicUserSerializer(serializers.ModelSerializer):
         model = CustomUser
         fields = ('id', 'email', 'first_name', 'phone', 'city', 'avatar')
         ####
+####
