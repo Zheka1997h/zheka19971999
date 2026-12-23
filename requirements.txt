@@ -1,0 +1,12 @@
+Django==5.1.4
+djangorestframework==3.16.1
+djangorestframework-simplejwt==5.5.1
+django-filter==25.1
+Pillow==11.3.0
+python-decouple==3.8
+pytest==8.3.4
+pytest-django==4.9.0
+coverage==7.6.9
+drf-spectacular==0.28.0
+stripe==11.4.1
+requests==2.32.3
