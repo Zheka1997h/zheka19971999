@@ -14,3 +14,6 @@ class LessonAdmin(admin.ModelAdmin):
     list_display = ('name', 'course', 'created_at')
     search_fields = ('name', 'description')
     list_filter = ('course', 'created_at')
+
+
+#################

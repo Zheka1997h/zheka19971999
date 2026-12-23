@@ -8,3 +8,5 @@ class CustomUserAdmin(admin.ModelAdmin):
     list_filter = ('is_active', 'is_staff')
     search_fields = ('email', 'first_name', 'last_name', 'phone')
     ordering = ('email',)
+    ######
+####
