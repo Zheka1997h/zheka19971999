@@ -58,5 +58,17 @@
       "payment_method": "cash",
       "payment_date": "2026-12-17T11:20:00Z"
     }
+  },
+  {
+    "model": "users.payment",
+    "pk": 6,
+    "fields": {
+      "user": 2,
+      "course": null,
+      "lesson": 2,
+      "amount": "570.00",
+      "payment_method": "cash",
+      "payment_date": "2026-12-17T11:20:00Z"
+    }
   }
 ]

@@ -10,20 +10,16 @@ class CourseViewSet(viewsets.ModelViewSet):
     serializer_class = CourseSerializer
 
     def get_permissions(self):
+        # ЕДИНЫЙ ВИД: классы без скобок, операторы | и ~ применяются к классам
         if self.action == 'create':
-            # модератор НЕ может создавать
-            return [permissions.IsAuthenticated(), ~IsModerator]
+            return [permissions.IsAuthenticated, ~IsModerator]
         elif self.action in ['update', 'partial_update']:
-            # модератор ИЛИ владелец могут редактировать
-            return [permissions.IsAuthenticated(), IsModerator | IsOwner]
+            return [permissions.IsAuthenticated, IsModerator | IsOwner]
         elif self.action == 'destroy':
-            # модератор НЕ может удалять — только владелец своего
-            return [permissions.IsAuthenticated(), IsOwner]
-        # list / retrieve — все авторизованные
-        return [permissions.IsAuthenticated()]
+            return [permissions.IsAuthenticated, IsOwner]
+        return [permissions.IsAuthenticated]
 
     def perform_create(self, serializer):
-        # Задание 3: привязка владельца при создании
         serializer.save(owner=self.request.user)
 
 
@@ -34,12 +30,10 @@ class LessonListCreateView(generics.ListCreateAPIView):
 
     def get_permissions(self):
         if self.request.method == 'POST':
-            # модератор НЕ может создавать уроки
-            return [permissions.IsAuthenticated(), ~IsModerator]
-        return [permissions.IsAuthenticated()]
+            return [permissions.IsAuthenticated, ~IsModerator]
+        return [permissions.IsAuthenticated]
 
     def perform_create(self, serializer):
-        # Задание 3: привязка владельца при создании
         serializer.save(owner=self.request.user)
 
 
@@ -50,7 +44,5 @@ class LessonRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
 
     def get_permissions(self):
         if self.request.method == 'DELETE':
-            # модератор НЕ может удалять — только владелец
-            return [permissions.IsAuthenticated(), IsOwner]
-        # GET / PUT / PATCH — модератор ИЛИ владелец
-        return [permissions.IsAuthenticated(), IsModerator | IsOwner]
+            return [permissions.IsAuthenticated, IsOwner]
+        return [permissions.IsAuthenticated, IsModerator | IsOwner]
