@@ -19,3 +19,6 @@ class IsSelf(permissions.BasePermission):
     """Доступ только к своему профилю."""
     def has_object_permission(self, request, view, obj):
         return obj == request.user
+
+
+######

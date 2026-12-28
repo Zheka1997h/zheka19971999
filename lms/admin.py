@@ -20,3 +20,6 @@ class LessonAdmin(admin.ModelAdmin):
 class SubscriptionAdmin(admin.ModelAdmin):
     list_display = ('user', 'course', 'created_at')
     list_filter = ('course',)
+
+
+######

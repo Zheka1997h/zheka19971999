@@ -44,3 +44,5 @@ class Migration(migrations.Migration):
             },
         ),
     ]
+
+#########python manage.py test lms

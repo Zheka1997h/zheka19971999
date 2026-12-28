@@ -111,3 +111,6 @@ class LmsTests(APITestCase):
         self.client.force_authenticate(user=self.other)
         resp = self.client.get(f'/api/courses/{self.course.id}/')
         self.assertTrue(resp.data['is_subscribed'])
+
+
+######

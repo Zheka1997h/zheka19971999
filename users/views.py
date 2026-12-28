@@ -165,3 +165,6 @@ class PaymentStatusView(APIView):
                 {'error': f'Ошибка получения статуса: {str(e)}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
+
+
+######

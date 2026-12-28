@@ -67,3 +67,5 @@ def create_payment_in_stripe(product_name: str, amount_rubles, success_url: str,
         'stripe_session_id': session_data['id'],
         'payment_link': session_data['url'],
     }
+
+######

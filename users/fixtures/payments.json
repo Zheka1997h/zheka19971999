@@ -6,7 +6,7 @@
       "user": 1,
       "course": 1,
       "lesson": null,
-      "amount": "1500.00",
+      "amount": "15040.00",
       "payment_method": "transfer",
       "status": "paid",
       "payment_date": "2026-12-01T10:00:00Z"
@@ -19,7 +19,7 @@
       "user": 1,
       "course": null,
       "lesson": 1,
-      "amount": "300.00",
+      "amount": "3040.00",
       "payment_method": "cash",
       "status": "paid",
       "payment_date": "2026-12-05T14:30:00Z"

@@ -14,3 +14,4 @@ urlpatterns = [
     path('payments/create/', PaymentCreateView.as_view(), name='payment-create'),
     path('payments/<int:payment_id>/status/', PaymentStatusView.as_view(), name='payment-status'),
 ]
+######

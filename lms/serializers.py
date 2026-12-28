@@ -4,7 +4,7 @@ from .validators import validate_youtube_link
 
 
 class LessonSerializer(serializers.ModelSerializer):
-    """Сериализатор урока. Ссылка на видео валидируется (только youtube.com)."""
+    """Сериализатор урока. Ссылка валидируется (только youtube.com)."""
     video_link = serializers.URLField(
         required=False,
         allow_blank=True,
@@ -18,12 +18,7 @@ class LessonSerializer(serializers.ModelSerializer):
 
 
 class CourseSerializer(serializers.ModelSerializer):
-    """
-    Сериализатор курса.
-    - lessons_count: количество уроков
-    - lessons: вложенные уроки
-    - is_subscribed: подписан ли текущий пользователь
-    """
+    """Сериализатор курса с признаком подписки."""
     lessons_count = serializers.SerializerMethodField()
     lessons = LessonSerializer(many=True, read_only=True)
     is_subscribed = serializers.SerializerMethodField()

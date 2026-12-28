@@ -14,3 +14,6 @@ class CustomUserAdmin(admin.ModelAdmin):
 class PaymentAdmin(admin.ModelAdmin):
     list_display = ('user', 'amount', 'payment_method', 'status', 'payment_date')
     list_filter = ('status', 'payment_method')
+
+
+######

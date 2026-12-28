@@ -17,6 +17,7 @@ def validate_youtube_link(value):
 
     if host not in allowed_hosts:
         raise ValidationError(
-            'Ссылка на видео должна вести на youtube.com. Сторонние ресурсы запрещены.'
+            'Ссылка на видео должна вести на youtube.com. '
+            'Сторонние ресурсы запрещены.'
         )
     return value

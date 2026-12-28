@@ -23,7 +23,9 @@ class LmsTests(APITestCase):
             video_link='https://youtube.com/watch?v=abc123'
         )
 
-    def test_create_lesson_valid(self):
+    # --- Валидация (Задание 1) ---
+
+    def test_create_lesson_valid_link(self):
         self.client.force_authenticate(user=self.owner)
         resp = self.client.post('/api/lessons/', {
             'name': 'Урок 2', 'course': self.course.id,
@@ -38,6 +40,9 @@ class LmsTests(APITestCase):
             'video_link': 'https://vimeo.com/123'
         }, format='json')
         self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('youtube.com', resp.data['video_link'][0])
+
+    # --- CRUD уроков ---
 
     def test_retrieve_lesson(self):
         self.client.force_authenticate(user=self.owner)
@@ -59,15 +64,34 @@ class LmsTests(APITestCase):
         resp = self.client.delete(f'/api/lessons/{self.lesson.id}/')
         self.assertEqual(resp.status_code, status.HTTP_204_NO_CONTENT)
 
-    def test_delete_lesson_moderator_forbidden(self):
-        self.client.force_authenticate(user=self.moderator)
-        resp = self.client.delete(f'/api/lessons/{self.lesson.id}/')
-        self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
+    # --- Права модератора (Задание 2) ---
 
     def test_moderator_cannot_create_lesson(self):
         self.client.force_authenticate(user=self.moderator)
         resp = self.client.post('/api/lessons/', {'name': 'X', 'course': self.course.id}, format='json')
         self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_moderator_can_update_lesson(self):
+        self.client.force_authenticate(user=self.moderator)
+        resp = self.client.patch(f'/api/lessons/{self.lesson.id}/', {'name': 'Модератор'}, format='json')
+        self.assertEqual(resp.status_code, status.HTTP_200_OK)
+
+    def test_moderator_cannot_delete_lesson(self):
+        self.client.force_authenticate(user=self.moderator)
+        resp = self.client.delete(f'/api/lessons/{self.lesson.id}/')
+        self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_moderator_cannot_create_course(self):
+        self.client.force_authenticate(user=self.moderator)
+        resp = self.client.post('/api/courses/', {'name': 'X'}, format='json')
+        self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_moderator_cannot_delete_course(self):
+        self.client.force_authenticate(user=self.moderator)
+        resp = self.client.delete(f'/api/courses/{self.course.id}/')
+        self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
+
+    # --- Пагинация (Задание 3) ---
 
     def test_lessons_pagination(self):
         for i in range(10):
@@ -76,6 +100,7 @@ class LmsTests(APITestCase):
         resp = self.client.get('/api/lessons/?page_size=3')
         self.assertEqual(resp.status_code, status.HTTP_200_OK)
         self.assertEqual(len(resp.data['results']), 3)
+        self.assertIn('next', resp.data)
 
     def test_courses_pagination(self):
         for i in range(8):
@@ -85,17 +110,21 @@ class LmsTests(APITestCase):
         self.assertEqual(resp.status_code, status.HTTP_200_OK)
         self.assertEqual(len(resp.data['results']), 4)
 
+    # --- Подписка (Задание 2) ---
+
     def test_subscription_create(self):
         self.client.force_authenticate(user=self.other)
         resp = self.client.post('/api/subscriptions/', {'course_id': self.course.id}, format='json')
         self.assertEqual(resp.status_code, status.HTTP_200_OK)
         self.assertEqual(resp.data['message'], 'Подписка добавлена')
+        self.assertTrue(Subscription.objects.filter(user=self.other, course=self.course).exists())
 
-    def test_subscription_delete(self):
+    def test_subscription_toggle_delete(self):
         Subscription.objects.create(user=self.other, course=self.course)
         self.client.force_authenticate(user=self.other)
         resp = self.client.post('/api/subscriptions/', {'course_id': self.course.id}, format='json')
         self.assertEqual(resp.data['message'], 'Подписка удалена')
+        self.assertFalse(Subscription.objects.filter(user=self.other, course=self.course).exists())
 
     def test_subscription_unique_pair(self):
         Subscription.objects.create(user=self.other, course=self.course)
@@ -111,3 +140,7 @@ class LmsTests(APITestCase):
         self.client.force_authenticate(user=self.other)
         resp = self.client.get(f'/api/courses/{self.course.id}/')
         self.assertTrue(resp.data['is_subscribed'])
+
+        self.client.force_authenticate(user=self.owner)
+        resp2 = self.client.get(f'/api/courses/{self.course.id}/')
+        self.assertFalse(resp2.data['is_subscribed'])

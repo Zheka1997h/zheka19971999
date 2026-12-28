@@ -24,57 +24,51 @@ class CourseViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         if self.action == 'create':
-            return [permissions.IsAuthenticated, ~IsModerator]
+            permission_classes = [permissions.IsAuthenticated, ~IsModerator]
         elif self.action in ['update', 'partial_update']:
-            return [permissions.IsAuthenticated, IsModerator | IsOwner]
+            permission_classes = [permissions.IsAuthenticated, IsModerator | IsOwner]
         elif self.action == 'destroy':
-            return [permissions.IsAuthenticated, IsOwner]
-        return [permissions.IsAuthenticated]
+            permission_classes = [permissions.IsAuthenticated, IsOwner]
+        else:
+            permission_classes = [permissions.IsAuthenticated]
+        return [permission() for permission in permission_classes]
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
 
 
 class LessonListCreateView(generics.ListCreateAPIView):
-    """
-    Список и создание уроков.
-    GET — список уроков (пагинация)
-    POST — создание урока (модератор не может)
-    """
+    """Список и создание уроков. Модератор не может создавать."""
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
     pagination_class = CustomPagination
 
     def get_permissions(self):
         if self.request.method == 'POST':
-            return [permissions.IsAuthenticated, ~IsModerator]
-        return [permissions.IsAuthenticated]
+            permission_classes = [permissions.IsAuthenticated, ~IsModerator]
+        else:
+            permission_classes = [permissions.IsAuthenticated]
+        return [permission() for permission in permission_classes]
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
 
 
 class LessonRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    """
-    Детали, редактирование и удаление урока.
-    GET — детали урока
-    PUT/PATCH — редактирование (модератор или владелец)
-    DELETE — удаление (только владелец)
-    """
+    """Детали/редактирование/удаление урока."""
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
 
     def get_permissions(self):
         if self.request.method == 'DELETE':
-            return [permissions.IsAuthenticated, IsOwner]
-        return [permissions.IsAuthenticated, IsModerator | IsOwner]
+            permission_classes = [permissions.IsAuthenticated, IsOwner]
+        else:
+            permission_classes = [permissions.IsAuthenticated, IsModerator | IsOwner]
+        return [permission() for permission in permission_classes]
 
 
 class SubscriptionView(APIView):
-    """
-    Переключатель подписки на курс.
-    POST — если подписка есть, удаляет; если нет — создаёт.
-    """
+    """Переключатель подписки на курс."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, *args, **kwargs):
