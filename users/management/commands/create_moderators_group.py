@@ -17,4 +17,4 @@ class Command(BaseCommand):
             )
 
 
-###########
+#################python manage.py test lms

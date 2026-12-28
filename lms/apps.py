@@ -7,4 +7,4 @@ class LmsConfig(AppConfig):
 
 
 
-######
+############python manage.py test lms

@@ -22,4 +22,4 @@ class SubscriptionAdmin(admin.ModelAdmin):
     list_filter = ('course',)
 
 
-######
+############python manage.py test lms

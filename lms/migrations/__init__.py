@@ -1,1 +1,1 @@
-# Generatedv#### by Django 6.1.4 on 2026-12-14 09:21####
+# Gen######python manage.py test lms by Django 6.1.4 on 2026-12-14 09:21####

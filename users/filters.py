@@ -13,4 +13,4 @@ class PaymentFilter(django_filters.FilterSet):
 
 
 
-######
+############python manage.py test lms

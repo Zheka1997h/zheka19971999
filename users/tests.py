@@ -113,4 +113,4 @@ class LmsTests(APITestCase):
         self.assertTrue(resp.data['is_subscribed'])
 
 
-######
+############python manage.py test lms

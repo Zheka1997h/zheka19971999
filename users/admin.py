@@ -16,4 +16,4 @@ class PaymentAdmin(admin.ModelAdmin):
     list_filter = ('status', 'payment_method')
 
 
-######
+############python manage.py test lms

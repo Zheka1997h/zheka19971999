@@ -8,4 +8,4 @@ class CustomPagination(PageNumberPagination):
     max_page_size = 20
 
 
-######
+############python manage.py test lms

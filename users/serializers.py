@@ -59,4 +59,4 @@ class PublicUserSerializer(serializers.ModelSerializer):
         fields = ('id', 'email', 'first_name', 'phone', 'city', 'avatar')
 
 
-######
+############python manage.py test lms

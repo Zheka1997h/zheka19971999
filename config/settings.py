@@ -119,4 +119,31 @@ STRIPE_PUBLISHABLE_KEY = config('STRIPE_PUBLISHABLE_KEY', default='')
 STRIPE_WEBHOOK_SECRET = config('STRIPE_WEBHOOK_SECRET', default='')
 FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:3000')
 
-#########python manage.py test lms
+# ... (все предыдущие настройки остаются)
+
+# === Celery ===
+CELERY_BROKER_URL = config('REDIS_URL', default='redis://localhost:6379/0')
+CELERY_RESULT_BACKEND = config('REDIS_URL', default='redis://localhost:6379/0')
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+CELERY_TIMEZONE = TIME_ZONE  # должен совпадать с TIME_ZONE проекта
+CELERY_ENABLE_UTC = True
+
+# === Celery Beat — расписание периодических задач ===
+CELERY_BEAT_SCHEDULE = {
+    # Задание 3: проверка неактивных пользователей каждый день в 3:00
+    'block-inactive-users': {
+        'task': 'lms.tasks.block_inactive_users',
+        'schedule': crontab(hour=3, minute=0),  # каждый день в 03:00
+    },
+}
+
+# === Email (для рассылки) ===
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@example.com')

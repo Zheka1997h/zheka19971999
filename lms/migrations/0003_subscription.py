@@ -30,4 +30,4 @@ class Migration(migrations.Migration):
             constraint=models.UniqueConstraint(fields=('user', 'course'), name='unique_user_course_subscription'),
         ),
     ]
-####
+##########python manage.py test lms

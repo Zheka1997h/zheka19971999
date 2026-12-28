@@ -21,4 +21,4 @@ class IsSelf(permissions.BasePermission):
         return obj == request.user
 
 
-######
+############python manage.py test lms

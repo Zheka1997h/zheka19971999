@@ -114,4 +114,4 @@ class Payment(models.Model):
         return f"Платеж {self.amount} от {self.user.email} ({self.payment_date:%d.%m.%Y})"
 
 
-######
+############python manage.py test lms

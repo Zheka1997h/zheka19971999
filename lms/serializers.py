@@ -36,3 +36,6 @@ class CourseSerializer(serializers.ModelSerializer):
         if not request or not request.user or not request.user.is_authenticated:
             return False
         return Subscription.objects.filter(user=request.user, course=obj).exists()
+
+
+######python manage.py test lms

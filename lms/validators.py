@@ -21,3 +21,5 @@ def validate_youtube_link(value):
             'Сторонние ресурсы запрещены.'
         )
     return value
+
+######python manage.py test lms

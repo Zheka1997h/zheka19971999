@@ -6,4 +6,4 @@ class UsersConfig(AppConfig):
     name = 'users'
 
 
-######
+############python manage.py test lms
